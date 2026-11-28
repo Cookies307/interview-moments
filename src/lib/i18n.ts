@@ -30,10 +30,10 @@ export const UI = {
   show: { ar: "عرض", en: "Show" },
   start1: { ar: "ابدأ من الحلقة 1", en: "Start from episode 1" },
   techSub: {
-    ar: "62 حلقة في 13 Topic، مرتبة من الأساسيات للسيناريوهات العملية",
-    en: "62 episodes in 13 topics, ordered from the basics to practical scenarios",
+    ar: "13 Topic مرتبة من الأساسيات للسيناريوهات العملية",
+    en: "13 topics, ordered from the basics to practical scenarios",
   },
-  hrSub: { ar: "12 حلقة مع محاورة الـ HR الثابتة", en: "12 episodes with the same HR interviewer" },
+  hrSub: { ar: "مع محاورة الـ HR الثابتة", en: "With the same HR interviewer" },
   startHr: { ar: "ابدأ أسئلة الـ HR", en: "Start the HR questions" },
   note: {
     ar: "الشخصيات مش ناس حقيقية. أسماء الوظايف زي ما بتتكتب في إعلانات الشغل، من غير أسماء شركات ولا تواريخ.",
@@ -41,8 +41,8 @@ export const UI = {
   },
   submitTitle: { ar: "اتسألت سؤال في إنترفيو حقيقي؟", en: "Had a real offensive security interview?" },
   submitText: {
-    ar: "ابعت الأسئلة اللي اتسألتها وممكن تتحول لحلقات جديدة. الإرسالات بتتراجع أسبوعيًا.",
-    en: "Send the questions you were asked and they can become new episodes. Submissions are reviewed weekly.",
+    ar: "ابعت الأسئلة اللي اتسألتها، من غير أسماء شركات ولا تواريخ.",
+    en: "Send the questions you were asked, with no company names or dates.",
   },
   submitBtn: { ar: "أضيف سؤالك", en: "Add a question" },
   filterByPos: { ar: "فلترة حسب الوظيفة", en: "Filter by position" },

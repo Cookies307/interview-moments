@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import EpList from '../components/EpList.astro';
 import { EPS, POSITIONS_BY_EP, POS_ORDER } from '../lib/data';
-import { bi, t, plural } from '../lib/i18n';
+import { bi, t } from '../lib/i18n';
 
 export function getStaticPaths() {
   return POS_ORDER.map((p, i) => ({ params: { slug: `${i + 1}` }, props: { pos: p } }));
@@ -15,7 +15,7 @@ const eps = EPS.filter((e) => (POSITIONS_BY_EP[String(e.n)] ?? []).includes(pos)
 <main class="card">
   <p class="crumb"><a href="index.html"><Fragment set:html={t('home')} /></a> &lsaquo; <Fragment set:html={t('filterByPos')} /></p>
   <h1 class="section-title poshead" dir="ltr">{pos}</h1>
-  <p class="fact"><Fragment set:html={bi(`${eps.length} حلقة اتسألت في الوظيفة دي`, `${eps.length} ${plural(eps.length, 'episode was', 'episodes were')} asked for this position`)} /></p>
+  <p class="fact"><Fragment set:html={bi(`حلقات اتسألت في الوظيفة دي`, `Episodes asked for this position`)} /></p>
   <EpList eps={eps} pos={posIndex} />
   <nav class="nav"><a class="btn" href="index.html"><Fragment set:html={t('home')} /></a></nav>
 </main>

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import EpList from '../components/EpList.astro';
 import { AXES, AXIS_EN, EPS } from '../lib/data';
 import { rt, escapeHtml } from '../lib/text';
-import { bi, t, plural } from '../lib/i18n';
+import { bi, t } from '../lib/i18n';
 
 export function getStaticPaths() {
   return AXES.map((a) => ({ params: { id: String(a.id) }, props: { a } }));
@@ -15,7 +15,6 @@ const eps = EPS.filter((e) => e.axis === a.id);
 <main class="card">
   <p class="crumb"><a href="index.html"><Fragment set:html={t('home')} /></a> &lsaquo; <Fragment set:html={t(a.id === 14 ? 'hr' : 'technical')} /></p>
   <h1 class="section-title" set:html={bi(rt(a.name), escapeHtml(AXIS_EN[a.id]))}></h1>
-  <p class="fact"><Fragment set:html={bi(`${eps.length} حلقات`, `${eps.length} ${plural(eps.length, 'episode', 'episodes')}`)} /></p>
   <EpList eps={eps} axis={a.id} />
   <nav class="nav"><a class="btn" href="index.html"><Fragment set:html={t('home')} /></a></nav>
 </main>
