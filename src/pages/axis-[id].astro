@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import EpList from '../components/EpList.astro';
-import { AXES, EPS } from '../lib/data';
-import { rt } from '../lib/text';
+import { AXES, AXIS_EN, EPS } from '../lib/data';
+import { rt, escapeHtml } from '../lib/text';
+import { bi, t, plural } from '../lib/i18n';
 
 export function getStaticPaths() {
   return AXES.map((a) => ({ params: { id: String(a.id) }, props: { a } }));
@@ -10,12 +11,12 @@ export function getStaticPaths() {
 const { a } = Astro.props;
 const eps = EPS.filter((e) => e.axis === a.id);
 ---
-<Base title={`Interview Moments — ${a.name}`} prefix="">
+<Base title={`Interview Moments — ${a.name}`} titleEn={`Interview Moments — ${AXIS_EN[a.id]}`} prefix="">
 <main class="card">
-  <p class="crumb"><a href="index.html">الرئيسية</a> &lsaquo; {a.id === 14 ? 'قسم الـ HR' : 'القسم التقني'}</p>
-  <h1 class="section-title" set:html={rt(a.name)}></h1>
-  <p class="fact">{eps.length} حلقات</p>
+  <p class="crumb"><a href="index.html"><Fragment set:html={t('home')} /></a> &lsaquo; <Fragment set:html={t(a.id === 14 ? 'hr' : 'technical')} /></p>
+  <h1 class="section-title" set:html={bi(rt(a.name), escapeHtml(AXIS_EN[a.id]))}></h1>
+  <p class="fact"><Fragment set:html={bi(`${eps.length} حلقات`, `${eps.length} ${plural(eps.length, 'episode', 'episodes')}`)} /></p>
   <EpList eps={eps} axis={a.id} />
-  <nav class="nav"><a class="btn" href="index.html">الرئيسية</a></nav>
+  <nav class="nav"><a class="btn" href="index.html"><Fragment set:html={t('home')} /></a></nav>
 </main>
 </Base>

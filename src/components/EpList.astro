@@ -1,5 +1,6 @@
 ---
 import { epHref, type Episode } from '../lib/data';
+import { episodeLabel } from '../lib/i18n';
 
 interface Props {
   eps: Episode[];
@@ -12,6 +13,6 @@ const href = (e: Episode) =>
 ---
 <ul class="eplist">
   {eps.map((e) => (
-    <li><a class="ep" href={href(e)}><span class="n">{String(e.n).padStart(2, '0')}</span> الحلقة {e.n}</a></li>
+    <li><a class="ep" href={href(e)}><span class="n">{String(e.n).padStart(2, '0')}</span> <Fragment set:html={episodeLabel(e.n)} /></a></li>
   ))}
 </ul>

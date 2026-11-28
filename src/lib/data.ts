@@ -1,6 +1,8 @@
 import episodesData from '../data/episodes.json';
 import positionsData from '../data/positions.json';
+import enData from '../data/episodes.en.json';
 import { escapeHtml } from './text';
+import { bi, UI } from './i18n';
 
 export interface Episode {
   n: number;
@@ -37,6 +39,16 @@ export const POS_ORDER = [
   'Red Teaming Internship',
 ];
 
+export interface EpisodeEn {
+  q: string;
+  wrong: string;
+  reaction: string;
+  thought: string;
+  takeaway: string[];
+}
+export const EN_EPISODES = enData.episodes as Record<string, EpisodeEn>;
+export const SERIES_EN = enData.series as { tagline: string };
+
 export const posSlug = (i: number) => `pos-${i + 1}.html`;
 
 export const AXIS_EN: Record<number, string> = {
@@ -53,6 +65,7 @@ export const AXIS_EN: Record<number, string> = {
   11: 'Mobile Security',
   12: 'Linux & Systems',
   13: 'Practical Scenarios',
+  14: 'HR Questions',
 };
 
 export const epHref = (e: Episode) => `ep/${String(e.n).padStart(2, '0')}.html`;
@@ -105,8 +118,8 @@ function ctxFor(
 // return to at the ends.
 export function navCtx(e: Episode): { pos: Record<string, NavCtx>; axis: Record<string, NavCtx> } {
   return {
-    pos: ctxFor(e, EPISODES_BY_POS, 'pos', (k) => `../pos-${k}.html`, 'رجوع للوظيفة'),
-    axis: ctxFor(e, EPISODES_BY_AXIS, 'axis', (k) => `../axis-${k}.html`, 'رجوع للـ Topic'),
+    pos: ctxFor(e, EPISODES_BY_POS, 'pos', (k) => `../pos-${k}.html`, bi('رجوع للوظيفة', 'Back to position')),
+    axis: ctxFor(e, EPISODES_BY_AXIS, 'axis', (k) => `../axis-${k}.html`, bi('رجوع للـ Topic', 'Back to topic')),
   };
 }
 
@@ -117,5 +130,5 @@ export function posLine(e: Episode): string {
   const spans = posses
     .map((p) => `<span class="lt" dir="ltr">${escapeHtml(p)}</span>`)
     .join(' · ');
-  return `<p class="qpos">اتسأل في: ${spans}</p>`;
+  return `<p class="qpos">${bi(UI.askedFor.ar, UI.askedFor.en)} ${spans}</p>`;
 }

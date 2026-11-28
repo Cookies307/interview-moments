@@ -1,18 +1,31 @@
 ---
 interface Props {
   title: string;
+  titleEn?: string;
   prefix: string; // "" at site root, "../" inside ep/
 }
-const { title, prefix } = Astro.props;
+const { title, titleEn = title, prefix } = Astro.props;
 ---
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-title-ar={title} data-title-en={titleEn}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <link rel="icon" type="image/svg+xml" href={`${prefix}favicon.svg`}>
+<script is:inline>
+try { if (localStorage.getItem('im-lang') === 'en') { var d = document.documentElement; d.setAttribute('data-lang', 'en'); d.lang = 'en'; d.dir = 'ltr'; } } catch (e) {}
+</script>
 <style is:inline>
+html[data-lang="en"] [data-l="ar"] { display: none; }
+html:not([data-lang="en"]) [data-l="en"] { display: none; }
+.langbar { max-width:860px; margin:14px auto 0; padding:0 24px; display:flex; justify-content:flex-end; }
+#langbtn { display:inline-flex; direction:ltr; font-family:inherit; font-size:12.5px; font-weight:700; border:2px solid var(--ink); border-radius:999px; background:#fff; color:var(--ink); padding:0; cursor:pointer; overflow:hidden; line-height:1.6; }
+#langbtn span { padding:3px 14px; }
+#langbtn span.on { background:var(--ink); color:#fff; }
+html[data-lang="en"] .poshead { text-align:start; }
+.poshead { text-align:end; }
+@media (max-width:760px) { .langbar { margin:10px 0 0; padding:0 14px; } }
 .lt{display:inline-block;direction:ltr;unicode-bidi:isolate;}
 :root { --sand:#f4efec; --ink:#251f21; --ink2:#585254; --hair:#eae9ea; --teal:#9e3d34; }
 * { box-sizing: border-box; }
@@ -79,6 +92,42 @@ h1 { font-size:26px; margin:0 0 4px; }
 </style>
 </head>
 <body>
+<div class="langbar"><button id="langbtn" type="button" aria-label="Switch language / تغيير اللغة"><span data-seg="en">EN</span><span data-seg="ar">عربي</span></button></div>
 <slot />
+<script is:inline>
+(function () {
+  var KEY = 'im-lang';
+  var de = document.documentElement;
+  function apply(lang) {
+    var en = lang === 'en';
+    if (en) { de.setAttribute('data-lang', 'en'); de.lang = 'en'; de.dir = 'ltr'; }
+    else { de.removeAttribute('data-lang'); de.lang = 'ar'; de.dir = 'rtl'; }
+    document.title = (en ? de.getAttribute('data-title-en') : de.getAttribute('data-title-ar')) || document.title;
+    document.querySelectorAll('[data-alt-en]').forEach(function (el) {
+      if (!el.hasAttribute('data-alt-ar')) el.setAttribute('data-alt-ar', el.getAttribute('alt') || '');
+      el.setAttribute('alt', en ? el.getAttribute('data-alt-en') : el.getAttribute('data-alt-ar'));
+    });
+    document.querySelectorAll('[data-aria-en]').forEach(function (el) {
+      if (!el.hasAttribute('data-aria-ar')) el.setAttribute('data-aria-ar', el.getAttribute('aria-label') || '');
+      el.setAttribute('aria-label', en ? el.getAttribute('data-aria-en') : el.getAttribute('data-aria-ar'));
+    });
+    document.querySelectorAll('option[data-en]').forEach(function (el) {
+      el.textContent = en ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+    });
+    document.querySelectorAll('#langbtn span').forEach(function (s) {
+      s.className = (s.getAttribute('data-seg') === (en ? 'en' : 'ar')) ? 'on' : '';
+    });
+  }
+  var cur = 'ar';
+  try { cur = localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; } catch (e) {}
+  apply(cur);
+  var btn = document.getElementById('langbtn');
+  if (btn) btn.addEventListener('click', function () {
+    cur = cur === 'en' ? 'ar' : 'en';
+    try { localStorage.setItem(KEY, cur); } catch (e) {}
+    apply(cur);
+  });
+})();
+</script>
 </body>
 </html>

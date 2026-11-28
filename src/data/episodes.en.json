@@ -1,0 +1,907 @@
+{
+  "series": {
+    "tagline": "A comic about offensive security interview questions: a question, a confident wrong answer, and a takeaway you will remember."
+  },
+  "episodes": {
+    "4": {
+      "q": "The term PCI comes up a lot at work: what is it?",
+      "wrong": "It's the protocol that encrypts data between the browser and the server.",
+      "reaction": "That's TLS. PCI is something completely different.",
+      "thought": "I mixed it up with SSL.",
+      "takeaway": [
+        "PCI DSS is a global security standard for protecting payment card data (bank cards).",
+        "It is mandatory for any organization that accepts, processes or stores card data.",
+        "Its requirements include firewalls, encryption, access control, monitoring and regular testing.",
+        "Testing inside a PCI scope has strict rules, so this question tests experience, not just knowledge."
+      ]
+    },
+    "5": {
+      "q": "A client asks you to secure their web application. Besides fixing vulnerabilities, what would you tell them?",
+      "wrong": "I'd recommend the strongest antivirus on the market.",
+      "reaction": "Antivirus won't do much for a web app. Think deeper.",
+      "thought": "That was a shallow answer. I should have thought about the full picture.",
+      "takeaway": [
+        "Secure the transport: mandatory HTTPS with HSTS, plus security headers like CSP and X-Frame-Options.",
+        "Reduce the attack surface: close unused ports and services and hide version details.",
+        "Monitor continuously: logging and alerting. A vulnerability nobody noticed is as dangerous as one that was found.",
+        "Security is a process, not an event: regular updates, backups and periodic permission reviews."
+      ]
+    },
+    "6": {
+      "q": "A classic question: what happens from the moment you type a URL in the browser until the page opens?",
+      "wrong": "The browser sends the request to the router, and the router gets the page straight from Google.",
+      "reaction": "Google doesn't store the internet. It takes a lot more steps than that.",
+      "thought": "I took it for granted for years, and it's one of the most common interview questions.",
+      "takeaway": [
+        "First, DNS: the browser translates the site name into an IP address (from cache or a recursive resolver).",
+        "Then the connection: a TCP handshake, and for HTTPS a TLS handshake for encryption.",
+        "Then the request: the browser sends an HTTP request and the server replies with the HTML and its files.",
+        "Finally, rendering: the browser builds the DOM and displays the page. This question tests understanding from the bottom up."
+      ]
+    },
+    "7": {
+      "q": "What is the difference between TCP and UDP, and why does it matter for a pentester? If someone plays PUBG, what does the game use to talk to the server?",
+      "wrong": "They are the same, and the game surely uses TCP to guarantee data delivery.",
+      "reaction": "No. The game needs speed, not guaranteed delivery, so it uses UDP.",
+      "thought": "That makes sense. A late packet in a game is worse than a lost one.",
+      "takeaway": [
+        "TCP: a reliable connection with a handshake, ordering and retransmission. Slower but guaranteed.",
+        "UDP: no connection and no guarantee. Faster, and suitable for real-time use like games and calls.",
+        "For a pentester: UDP scanning is different and slower, and many sensitive services run on it, such as DNS and SNMP.",
+        "Why is it slower? There is no handshake to answer, an open port often stays silent so Nmap has to wait and retry, and closed ports reply with ICMP but the network rate-limits those replies.",
+        "Understanding the handshake explains Nmap results: open, closed and filtered."
+      ]
+    },
+    "8": {
+      "q": "Which port and which layer does DNS use? And what are the alternatives to a recursive DNS resolver?",
+      "wrong": "DNS uses port 80 like any website, and it has no alternatives.",
+      "reaction": "Port 80 is HTTP. DNS uses port 53.",
+      "thought": "53, not 80. I need to memorize that properly.",
+      "takeaway": [
+        "DNS uses port 53 (mostly UDP, and TCP for large responses) and works at Layer 7.",
+        "A recursive resolver goes through the root, then the TLD, then the authoritative server until it gets the answer.",
+        "Alternatives: a forwarder that passes the query to another resolver, or conditional forwarding for specific domains.",
+        "The hosts file on a machine bypasses DNS completely, which is very useful in testing and development."
+      ]
+    },
+    "9": {
+      "q": "Quick question: which protocol does DHCP use?",
+      "wrong": "TCP, of course. Handing out an IP address needs guaranteed delivery.",
+      "reaction": "No, DHCP uses UDP.",
+      "thought": "I wish I had remembered before answering so confidently.",
+      "takeaway": [
+        "DHCP runs on UDP: the client sends from port 68 and the server replies from port 67.",
+        "It automatically gives a device an IP address, subnet mask, gateway and DNS.",
+        "Server discovery is a broadcast, so it does not cross a router without a DHCP relay.",
+        "Security-wise: a rogue DHCP server can give devices a fake gateway and capture their traffic."
+      ]
+    },
+    "10": {
+      "q": "What is SMTP? Is it secure in its basic form? Which port does it use? And how does it work with POP3?",
+      "wrong": "SMTP receives emails, and it is secure by default like HTTPS.",
+      "reaction": "No. SMTP is for sending, not receiving, and in its basic form it is plain text.",
+      "thought": "Sending, not receiving. I mix up the names.",
+      "takeaway": [
+        "SMTP sends email from a client to a server and between servers, and it is not encrypted in its basic form.",
+        "Its basic port is 25. Port 587 is used for client submission with STARTTLS, and 465 for implicit TLS.",
+        "Receiving is different: POP3 downloads email to the device and usually deletes it from the server.",
+        "They work together: SMTP sends, and POP3 (or IMAP) receives."
+      ]
+    },
+    "11": {
+      "q": "What are the types of proxy servers?",
+      "wrong": "Only one type: the one that changes the device's IP address.",
+      "reaction": "That is half the picture. There are two directions.",
+      "thought": "Forward serves the client and reverse serves the server. Now I have it.",
+      "takeaway": [
+        "A forward proxy represents the client: it sends requests out on its behalf (anonymity, filtering, bypassing restrictions).",
+        "A reverse proxy represents the server: it receives requests and distributes them to internal servers.",
+        "Reverse proxy benefits include load balancing, SSL termination and caching.",
+        "In testing: Burp Suite itself is a forward proxy that sits between the browser and the internet."
+      ]
+    },
+    "12": {
+      "q": "What is the difference between a VLAN and a VPN?",
+      "wrong": "Both encrypt the network for security.",
+      "reaction": "A VPN does encrypt. A VLAN has nothing to do with encryption.",
+      "thought": "The letter V confused me.",
+      "takeaway": [
+        "A VLAN is a logical division of an internal network: it isolates devices and reduces broadcast traffic, with no encryption at all.",
+        "A VPN is an encrypted tunnel over an untrusted network such as the internet, for secure remote access.",
+        "A VLAN works inside the local network. A VPN works between the network and the outside world.",
+        "They only look alike in the letters. Their functions are completely different."
+      ]
+    },
+    "13": {
+      "q": "What is the difference between a switch and a router?",
+      "wrong": "It is almost the same job: both connect devices to each other.",
+      "reaction": "No. One works inside a network and the other between networks.",
+      "thought": "Layer 2 and Layer 3. It was easy and I still got it wrong.",
+      "takeaway": [
+        "A switch works at Layer 2 using MAC addresses and connects devices inside the same network (LAN).",
+        "A router works at Layer 3 using IP addresses, connects different networks and performs NAT.",
+        "A switch builds a MAC address table, and a router builds a routing table.",
+        "Quick rule: a switch works inside the network, a router works between networks."
+      ]
+    },
+    "14": {
+      "q": "Can a MAC address change without replacing the network card?",
+      "wrong": "Impossible. The MAC is burned into the hardware and never changes.",
+      "reaction": "It is burned in, but the operating system can present a different one.",
+      "thought": "The question was a trap and I fell into it confidently.",
+      "takeaway": [
+        "The original MAC is written on the card, but the system can use a fake address (MAC spoofing).",
+        "On Linux with tools like macchanger, and on Android through the MAC randomization setting in Wi-Fi options.",
+        "Legitimate uses: privacy on public networks, or authorized network security testing.",
+        "That is why relying on MAC filtering alone as protection is not a good idea."
+      ]
+    },
+    "15": {
+      "q": "What is ARP spoofing?",
+      "wrong": "An attack that changes the devices' IP addresses on the router.",
+      "reaction": "No. The attack forges the ARP replies themselves.",
+      "thought": "ARP links an IP to a MAC, and the attack breaks exactly that link.",
+      "takeaway": [
+        "ARP translates IP addresses to MAC addresses inside the local network.",
+        "In ARP spoofing, the attacker sends fake ARP replies that link a trusted device's IP (such as the router's) to the attacker's MAC.",
+        "Result: the victim's traffic passes through the attacker's machine, a man-in-the-middle attack inside the network.",
+        "Protection: Dynamic ARP Inspection with DHCP snooping, and splitting the network into VLANs."
+      ]
+    },
+    "16": {
+      "q": "What is the difference between a bind shell and a reverse shell in terms of who starts the connection?",
+      "wrong": "They are the same thing with different names: a connection to the compromised machine.",
+      "reaction": "No. The whole difference is who initiates the connection.",
+      "thought": "Bind waits, reverse connects. I won't forget it now.",
+      "takeaway": [
+        "Bind shell: the target machine opens a port and waits, and the attacker connects to it.",
+        "The problem is that firewalls block incoming connections, so it rarely works from outside.",
+        "Reverse shell: the target machine initiates and connects to a listener on the attacker's side.",
+        "It works better in practice because outgoing connections are less restricted in most networks."
+      ]
+    },
+    "17": {
+      "q": "Quick one: what is the difference between hashing, encryption and encoding?",
+      "wrong": "Easy question! I always encrypt passwords with Base64.",
+      "reaction": "Base64?",
+      "thought": "Why is he looking at me like that? I answered confidently!",
+      "takeaway": [
+        "Encoding, like Base64, is only a way to represent data. Anyone can reverse it in a second, so it is not encryption at all.",
+        "Encryption needs a key, and whoever has the key can recover the original text.",
+        "Hashing is one-way and cannot be reversed, which is why it is the right choice for storing passwords.",
+        "Salting: adding a random value to the password before hashing, so the same password gives a different hash and cracking gets harder."
+      ]
+    },
+    "18": {
+      "q": "What are the types of encryption, and what is the difference between them?",
+      "wrong": "Types? Encryption is one thing: you give it text and it returns encrypted text.",
+      "reaction": "No. There are symmetric and asymmetric encryption, and the difference is fundamental.",
+      "thought": "One key or two. That was the point.",
+      "takeaway": [
+        "Symmetric: one key for encryption and decryption. It is fast, but distributing the key securely is a problem (for example AES).",
+        "Asymmetric: two keys. The public key encrypts and is available to everyone, and the private key is secret and decrypts (for example RSA).",
+        "Asymmetric is much slower because its calculations are heavier, so it is not used to encrypt large amounts of data.",
+        "In practice they work together, which is what happens in TLS every day."
+      ]
+    },
+    "19": {
+      "q": "How are symmetric and asymmetric encryption combined in hybrid encryption? And what are the uses of asymmetric encryption besides securing the web?",
+      "wrong": "Hybrid means we encrypt the text twice with two different keys.",
+      "reaction": "No. The idea is that each type does what it does best.",
+      "thought": "Double encryption. It sounds logical but it is wrong.",
+      "takeaway": [
+        "Hybrid: asymmetric encryption securely exchanges a symmetric session key, and then the actual data is encrypted with that fast key.",
+        "This solves the key distribution problem without paying the cost of slow asymmetric encryption on all the data.",
+        "Other uses of asymmetric encryption: digital signatures, proving the source, and non-repudiation.",
+        "Also PKI and digital certificates, and key exchange such as Diffie-Hellman."
+      ]
+    },
+    "20": {
+      "q": "What are the main HTTP methods, and what are the most common request headers?",
+      "wrong": "GET to fetch and POST to send, and that's enough. Headers are minor details.",
+      "reaction": "There are other important methods, and headers are half the story.",
+      "thought": "PUT and DELETE and more. I was happy with just the two famous ones.",
+      "takeaway": [
+        "The most common methods: GET to read, POST to create, PUT and PATCH to update, DELETE to remove, and also OPTIONS and HEAD.",
+        "Some of the most important request headers: Host, User-Agent, Cookie, Authorization, Content-Type, Referer and Accept.",
+        "Headers carry the session and permissions, so they are the first thing checked in testing.",
+        "Every method has a security meaning: why is DELETE allowed at all, and who can call it?"
+      ]
+    },
+    "21": {
+      "q": "What are the roles of SOP, CORS and CSP, and what is the difference between them?",
+      "wrong": "Three names for the same thing: protecting a site from other sites.",
+      "reaction": "They are related, but each one has a different role.",
+      "thought": "SOP blocks, CORS allows, CSP restricts. I got them mixed up.",
+      "takeaway": [
+        "SOP is the browser's basic rule: a script from one origin cannot read content from another origin.",
+        "CORS is a controlled exception to SOP: the server uses headers to say who is allowed to read its responses.",
+        "CSP is a policy set by the site itself: which sources of scripts and content are allowed, which reduces the risk of XSS.",
+        "In short: SOP blocks by default, CORS allows with conditions, and CSP reduces the damage."
+      ]
+    },
+    "22": {
+      "q": "What is CSRF, why does it happen, and how do we protect an application from it?",
+      "wrong": "It's when the attacker steals the cookies and logs in with the victim's account.",
+      "reaction": "That is session hijacking. CSRF doesn't steal anything.",
+      "thought": "The attack is not theft. The attack is that the site trusts the browser.",
+      "takeaway": [
+        "CSRF makes the victim's browser send requests with the victim's permissions without their knowledge (such as transferring money or changing an email).",
+        "It happens because the browser automatically sends cookies with any request to the site, even if the request comes from a malicious page.",
+        "Main protection: anti-CSRF tokens that are unique per session or request.",
+        "Extra protection: SameSite cookies and checking the Origin and Referer headers."
+      ]
+    },
+    "23": {
+      "q": "What is clickjacking, and which header protects against it?",
+      "wrong": "It's a type of phishing that sends fake links by email.",
+      "reaction": "No. It hides your site inside another, malicious site.",
+      "thought": "Frame and iframe. I should have known this.",
+      "takeaway": [
+        "Clickjacking: the attacker places your site inside a transparent or disguised iframe on their page.",
+        "The victim clicks a button they can see, but is actually clicking something else on your site.",
+        "Main protection: the X-Frame-Options header with the value DENY or SAMEORIGIN.",
+        "Newer and stronger: CSP with frame-ancestors, which sets who is allowed to display the site inside a frame."
+      ]
+    },
+    "24": {
+      "q": "What is SSRF, and what is the difference between it and blind SSRF?",
+      "wrong": "It's when the attacker injects a script into a page of the site.",
+      "reaction": "That is XSS. SSRF makes the server itself send the requests.",
+      "thought": "Server-side. Mixing the two up is easy but costly.",
+      "takeaway": [
+        "SSRF lets an attacker force the server to send requests to unintended destinations, internal or external.",
+        "The risk: reaching internal services that are not exposed to the internet, or data such as cloud metadata.",
+        "In regular SSRF the response to the request comes back and is visible. In blind SSRF it does not.",
+        "Blind SSRF is detected through indirect evidence: an external callback (DNS or HTTP) to a server you control."
+      ]
+    },
+    "25": {
+      "q": "What is SQL injection, and what are its types?",
+      "wrong": "They are viruses that infect databases through email.",
+      "reaction": "No. They are not viruses. It is a way of exploiting user input.",
+      "thought": "Virus? Why did I say that.",
+      "takeaway": [
+        "SQL injection happens when the application puts user input inside an SQL query without safe handling.",
+        "Result: the input changes the logic of the query itself instead of being treated as plain data.",
+        "Types: in-band (including error-based and UNION-based), blind (including boolean-based and time-based) and out-of-band.",
+        "The root cause is the same: failing to separate code from data."
+      ]
+    },
+    "26": {
+      "q": "What is the impact of SQL injection?",
+      "wrong": "It only breaks how the site looks. It's cosmetic.",
+      "reaction": "Cosmetic? It can expose the entire database.",
+      "thought": "Underestimating this vulnerability was a bigger mistake than the vulnerability itself.",
+      "takeaway": [
+        "Reading sensitive data: user data, passwords and anything in the database.",
+        "Modifying or deleting data, depending on the permissions of the database account.",
+        "Bypassing login completely in many cases.",
+        "Under certain conditions it can lead to command execution on the server itself."
+      ]
+    },
+    "27": {
+      "q": "How do we protect against SQL injection? And is there a solution that prevents it 100% and cannot be broken?",
+      "wrong": "Of course: filter dangerous words like SELECT and DROP, and that's it.",
+      "reaction": "Keyword filtering is broken by the simplest tricks. The solution goes deeper.",
+      "thought": "Blacklists. Every road leads to bypassing them.",
+      "takeaway": [
+        "The main solution: prepared statements / parameterized queries, so input is always treated as data and never as code.",
+        "This is the closest thing to complete prevention because it fixes the root cause, not the symptoms.",
+        "Important additions: least privilege for the database account, a reputable ORM, and a WAF as an extra layer.",
+        "Filtering banned words alone can be bypassed with endless encodings and tricks."
+      ]
+    },
+    "28": {
+      "q": "How do we test for blind SQL injection? And what is meant by 2-way SQLi?",
+      "wrong": "If there is no visible result on the page, there is no vulnerability.",
+      "reaction": "No visible result does not mean no vulnerability. That is the whole point of blind.",
+      "thought": "The server answers through behavior, not words.",
+      "takeaway": [
+        "In blind SQLi the application does not return data, so we infer from its behavior: boolean-based (the page changes) or time-based (we measure the delay with SLEEP).",
+        "Tools like sqlmap automate this inference and extract data character by character.",
+        "2-way SQLi: the injection happens in two inputs in different places, and both are executed inside the same query, so the result depends on both injections together.",
+        "The rule: no output does not mean no vulnerability."
+      ]
+    },
+    "29": {
+      "q": "What is XSS? What are its types, causes and ways to prevent it?",
+      "wrong": "It's a kind of virus downloaded from suspicious sites onto the victim's device.",
+      "reaction": "No. It is JavaScript injected into the site's own pages.",
+      "thought": "Another virus. Why are all my answers viruses?",
+      "takeaway": [
+        "XSS happens when the application displays untrusted input in the page without encoding, so it runs as JavaScript.",
+        "Types: stored (saved in the application), reflected (returned in the response) and DOM-based (happens in the browser).",
+        "Impact: session theft, performing actions as the victim, and changing page content.",
+        "Prevention: output encoding based on context, input validation, and CSP as an extra line of defense."
+      ]
+    },
+    "30": {
+      "q": "Does DOM-based XSS send a request to the server? Explain how it works.",
+      "wrong": "Of course it has to go to the server. How else would the script run?",
+      "reaction": "No. It can happen entirely inside the browser.",
+      "thought": "All client-side. That was the point of the question.",
+      "takeaway": [
+        "DOM-based XSS can happen entirely in the browser without any request to the server.",
+        "The problem is when JavaScript reads untrusted input from a source like location.hash and writes it to a dangerous sink like innerHTML.",
+        "The code runs locally in the victim's browser, so the server may see no trace of the attack.",
+        "That is why finding it needs a review of the client-side code, not only monitoring requests."
+      ]
+    },
+    "31": {
+      "q": "What is the relationship between stored XSS and persistence?",
+      "wrong": "There is none. Stored XSS runs once and is done.",
+      "reaction": "The name has the answer: stored means saved.",
+      "thought": "Saved means it stays there. Now it's clear.",
+      "takeaway": [
+        "Stored XSS is saved in the application itself (a database, a comment, a message), not only in a link.",
+        "That is why it is persistent: it runs every time someone opens the affected page, with no malicious links needed.",
+        "This makes it the most dangerous type: it reaches every visitor automatically.",
+        "Reflected XSS needs a victim to click a specific link. Stored XSS only needs someone to visit the page."
+      ]
+    },
+    "32": {
+      "q": "What is blind XSS?",
+      "wrong": "It's XSS that doesn't work and causes no harm.",
+      "reaction": "No. It works, but the result isn't visible to you.",
+      "thought": "Blind means I can't see it, not that it doesn't exist.",
+      "takeaway": [
+        "Blind XSS: the code runs in a place the pentester cannot see, such as the admin dashboard.",
+        "The payload is injected into a field that goes to an internal page (such as a support form), and it runs when an employee opens it.",
+        "The pentester does not see the execution directly, so they need external detection: a callback to a server they control.",
+        "It is dangerous because it reaches high-privilege places like the admin panel."
+      ]
+    },
+    "33": {
+      "q": "What is a CRLF vulnerability, and what is HTTP header injection?",
+      "wrong": "These are formatting problems in the HTML, and the impact is only visual.",
+      "reaction": "Visual? They can manipulate the entire response.",
+      "thought": "Two small characters caused all of that.",
+      "takeaway": [
+        "CRLF injection happens when the application allows Carriage Return and Line Feed characters in input without handling them.",
+        "With it, an attacker can split the response or add unintended headers, which is HTTP header injection.",
+        "Possible impacts: response splitting, cache poisoning, and sometimes XSS depending on the context.",
+        "Protection: validate input and block special characters before they reach the headers."
+      ]
+    },
+    "34": {
+      "q": "What is the difference between authentication and authorization? And which systems are used for AAA?",
+      "wrong": "They are the same: logging in with a password, and then the system knows who you are.",
+      "reaction": "No. Authentication proves who you are, and authorization decides what you are allowed to do. They are two different stages.",
+      "thought": "I had put them in one answer, but they are two things.",
+      "takeaway": [
+        "Authentication: proving identity (password, fingerprint, token). It answers: who are you?",
+        "Authorization: deciding permissions after identity is proven. It answers: what are you allowed to do?",
+        "AAA means authentication, authorization and accounting. The third records who did what and when, for review.",
+        "The best-known AAA systems are RADIUS and TACACS+, which work as a central server for networks and devices."
+      ]
+    },
+    "35": {
+      "q": "What is JWT, why is it considered secure, and what attacks are possible against it?",
+      "wrong": "It's a normal session ID stored on the server, just with another name.",
+      "reaction": "No. A JWT is a signed token that carries the data inside itself, and the server verifies the signature without storing anything.",
+      "thought": "So the data travels inside the ticket itself, not in a drawer on the server.",
+      "takeaway": [
+        "A JWT has three parts separated by dots: header, payload and signature.",
+        "The payload holds the data (such as the user id) and it is not encrypted, only Base64, so never put secrets in it.",
+        "The signature prevents modification: any change to the payload without the secret key breaks the signature.",
+        "Its advantage is that it is stateless: the server does not need to store sessions, which makes scaling easier."
+      ]
+    },
+    "36": {
+      "q": "What vulnerabilities can appear in applications that use JWT?",
+      "wrong": "As long as there is a signature, it is impossible to tamper with.",
+      "reaction": "The signature only protects when it is implemented correctly, and most problems come from wrong implementation, not from JWT itself.",
+      "thought": "The lock is strong, but a window was left open.",
+      "takeaway": [
+        "The none algorithm: if the server accepts a token with no signature, anyone can forge one.",
+        "RS256 and HS256 confusion: using the known public key as the secret, which makes forging easy.",
+        "A weak or leaked secret: HS256 can be brute-forced if the key is short or predictable.",
+        "Not validating exp and the other claims: an expired token, or one meant for another application, keeps working.",
+        "Protection: enforce one explicit algorithm, use a strong key, and fully validate all claims."
+      ]
+    },
+    "37": {
+      "q": "What is IDOR? Does it happen only in GET requests, or also in POST?",
+      "wrong": "It's a vulnerability in links only, so it doesn't exist in forms that send POST.",
+      "reaction": "No. IDOR is about the idea, not the request type: any reference to an item that can be changed without verification.",
+      "thought": "So a number in a form is the same as a number in a link.",
+      "takeaway": [
+        "IDOR: changing a reference (ID) to an item that isn't yours, such as an invoice or account number, and the application answers normally.",
+        "The cause: the server trusts the ID sent by the user without checking that they own it.",
+        "It happens with any method: GET, POST, PUT and even inside a JSON body.",
+        "Protection: check ownership of every item on the server, not just hiding the link."
+      ]
+    },
+    "38": {
+      "q": "What is the difference between IDOR and broken access control?",
+      "wrong": "IDOR is more severe, which is why it has a different name.",
+      "reaction": "It's not a severity contest. IDOR is one type inside a larger family called broken access control.",
+      "thought": "Every IDOR is broken access control, but not the other way around.",
+      "takeaway": [
+        "Broken access control: any failure to enforce permissions, such as reaching pages, actions or data without the right to.",
+        "IDOR is a specific case of it: reaching a particular item by changing its reference.",
+        "So every IDOR is broken access control, but not every broken access control issue is an IDOR.",
+        "The classification matters in the report: the general category first, then the specific case under it with a clear example."
+      ]
+    },
+    "39": {
+      "q": "What is the difference between vertical and horizontal privilege escalation?",
+      "wrong": "Both mean you end up getting admin permissions.",
+      "reaction": "Horizontal is different: you reach another user's account at the same level as yours, not a higher level.",
+      "thought": "Up is admin, sideways is your neighbor.",
+      "takeaway": [
+        "Vertical: a regular user gains higher privileges such as admin, an escalation upward.",
+        "Horizontal: a user reaches the data or account of another user at the same level, a sideways move.",
+        "Both come from missing permission checks on the server, not in the interface.",
+        "In testing: try both directions, an admin page with a regular account, and another account's items with your account."
+      ]
+    },
+    "40": {
+      "q": "What is RBAC? And if you were testing access control in a web application, how would you proceed?",
+      "wrong": "I open the home page and look for a button labeled Admin.",
+      "reaction": "Testing is methodical: you first build a map of permissions and then try to break it line by line.",
+      "thought": "I wish I had said the permissions map before the button.",
+      "takeaway": [
+        "RBAC: permissions are tied to roles such as admin and editor, and the user gets the role instead of individual permissions, which is easier to manage and review.",
+        "First step in testing: identify the roles and the resources available to each role (a permission matrix).",
+        "Then try with the lowest-privilege account: call the highest role's actions, change IDs, and directly access protected links.",
+        "Compare the responses: a 200 instead of a 403 means a problem, even if the interface hides the button.",
+        "The golden rule: checks must happen on the server for every request, not in the interface."
+      ]
+    },
+    "41": {
+      "q": "If you discover a GraphQL API, what is the first thing you test? And which main security issues do you focus on?",
+      "wrong": "First I throw SQL injection at it and see what happens.",
+      "reaction": "First understand the entry point itself: if introspection is on, it gives you the whole map before any attack.",
+      "thought": "I was going to attack before looking through the window.",
+      "takeaway": [
+        "Start with an introspection query: if it is enabled, it returns the full schema, with all types, fields and operations.",
+        "Review authorization on every query and mutation: GraphQL does not block access by itself, so IDOR and BOLA are very common in it.",
+        "Try deep nested queries: excessively nested queries can cause a DoS on the server.",
+        "Test mutations like any business logic: data changes, privilege escalation, and injection attempts in inputs.",
+        "Batching and field suggestions can help bypass rate limits and discover hidden fields."
+      ]
+    },
+    "42": {
+      "q": "What is the difference between active and passive reconnaissance? And between active and passive scanning?",
+      "wrong": "They are the same idea: you gather information about the target, that's all.",
+      "reaction": "The difference is contact: passive gathers without talking to the target, and active sends it real traffic.",
+      "thought": "So there is a difference between watching the house and knocking on the door.",
+      "takeaway": [
+        "Passive recon: gathering information from outside sources (search engines, OSINT, certificates, archives). No contact with the target, so it is not detected.",
+        "Active recon: direct interaction such as port scanning. The information is more accurate, but it is visible to defenders and noisy, and it is allowed only within the testing scope.",
+        "The same idea applies to scanning: passive analyzes normal traffic and responses, and active sends payloads and probes for vulnerabilities.",
+        "Active is deeper and more accurate but slower and noisier, and it can affect the system, so it has a time and place in the plan."
+      ]
+    },
+    "43": {
+      "q": "What tabs are in the Proxy module in Burp Suite? And how do you intercept a request?",
+      "wrong": "You intercept from the browser itself, with a right-click on the page.",
+      "reaction": "No. Interception happens inside Burp. The browser only passes the traffic through it.",
+      "thought": "I thought Burp was just a spectator, but it holds the thread.",
+      "takeaway": [
+        "Proxy tabs: Intercept for live interception, HTTP history for the request archive, WebSockets history, and Options for settings.",
+        "Setup: the browser is set to Burp's proxy (127.0.0.1:8080 by default) and Burp's certificate is installed for HTTPS.",
+        "Turn interception on with the Intercept is on button: every request stops in front of you before it continues to the server.",
+        "From there you can edit the request and forward it, drop it, or send it to other tools such as Repeater.",
+        "Burp is not only a proxy: it also has Repeater to resend requests, Intruder for automated attacks, Scanner for automated scanning, and Extensions that expand it."
+      ]
+    },
+    "44": {
+      "q": "What is the well-known tool for testing SQL injection? And which tool inside Burp Suite can help test it?",
+      "wrong": "Any good editor. I write the payloads by hand and see the result.",
+      "reaction": "Manual writing matters for understanding, but there are dedicated tools that save hours: sqlmap outside, and Intruder inside Burp.",
+      "thought": "I was going to write 500 payloads by hand.",
+      "takeaway": [
+        "sqlmap: the best-known tool for testing and exploiting SQL injection automatically. It detects the type and extracts data.",
+        "Inside Burp: Intruder sends many payloads to the same point and compares responses, which suits organized manual testing.",
+        "The scanner in the paid version of Burp does a wider automatic scan.",
+        "Tools speed things up, but understanding the result and verifying it is a manual step that is not delegated."
+      ]
+    },
+    "45": {
+      "q": "Which tools do you use for subdomain enumeration? And for endpoint enumeration?",
+      "wrong": "I guess the common subdomains like admin and dev and try them one by one.",
+      "reaction": "Guessing is part of it, but there are tools that go through all the sources and give you the list in minutes.",
+      "thought": "And I would have kept guessing until tomorrow.",
+      "takeaway": [
+        "Subdomain enumeration: tools like subfinder, amass and assetfinder, which collect from TLS certificates, search engines and DNS sources.",
+        "A strong wordlist like SecLists makes a big difference in brute-forcing.",
+        "Endpoint enumeration: tools like FFUF, dirsearch and gobuster guess hidden paths and files.",
+        "Every new subdomain or path is a bigger attack surface: old systems and forgotten test panels show up here."
+      ]
+    },
+    "46": {
+      "q": "Which protocol does Nmap use for scanning? What does the -A flag do? And which flag counts the devices on a network?",
+      "wrong": "Nmap works entirely over HTTP, and -A means all ports.",
+      "reaction": "No to both. Nmap talks to the network protocols themselves, and -A is an aggressive mode, not all ports.",
+      "thought": "Three mistakes in one sentence. A record.",
+      "takeaway": [
+        "Nmap is not one protocol: it uses TCP, UDP, ICMP and ARP depending on the scan type.",
+        "-A: an aggressive scan. It detects the operating system and service versions, and runs default scripts and traceroute.",
+        "To count the devices on a network: -sn (ping scan) discovers live hosts without scanning ports.",
+        "A common example: nmap -sn 192.168.1.0/24 returns a list of live hosts and their count."
+      ]
+    },
+    "47": {
+      "q": "What does the -mc flag mean in FFUF? And the -fs flag?",
+      "wrong": "mc means match content: it searches for a certain word inside the page.",
+      "reaction": "No. Both are response filters: one matches status codes and the other excludes a certain size.",
+      "thought": "The m is for match, but it matches codes, not content.",
+      "takeaway": [
+        "FFUF is a fast fuzzing tool that tries wordlists against paths and parameters.",
+        "-mc: match status codes. It shows only responses with the codes you set (for example -mc 200,301).",
+        "-fs: filter size. It hides responses of a certain size, which is useful for ignoring repeated error pages.",
+        "The general idea: without filters you drown in false results. Filtering is what lets the signal stand out from the noise."
+      ]
+    },
+    "48": {
+      "q": "If I give you a web application URL with no credentials or information, how would you start testing it? And what is the full workflow you would follow?",
+      "wrong": "I run sqlmap right away. If there is an injection, it will find it on its own.",
+      "reaction": "A tool without a map will get you lost. You start with reconnaissance and understanding the application, and injection comes late.",
+      "thought": "I was going to start from the end.",
+      "takeaway": [
+        "Recon first: the technologies used, subdomains, hidden paths and input points (forms, parameters, APIs).",
+        "Understand the logic: walk through the application as a normal user and note every feature and its input points.",
+        "Then systematic testing: common web vulnerabilities on every input point, documenting every step and its evidence.",
+        "Verify every result manually before counting it as a vulnerability: false positives cost time and credibility.",
+        "Finish with a clear report: each confirmed vulnerability, its severity, steps to reproduce, and how to fix it."
+      ]
+    },
+    "49": {
+      "q": "What are the main sections every vulnerability report must include? And what are the steps to write a full web penetration testing report?",
+      "wrong": "I write the vulnerability name and its severity. The client understands the rest.",
+      "reaction": "The report is the real product of the test. Without details, proof and fix steps, the vulnerability might as well not exist.",
+      "thought": "So half the job is writing. Nobody told me.",
+      "takeaway": [
+        "Each vulnerability in the report: a clear title, description, impact, severity rating, steps to reproduce, evidence (screenshots or requests), and how to fix it.",
+        "The full report also has an executive summary in plain language for management, the scope of work, and the methodology followed.",
+        "The executive summary is not technical: management reads it to understand the size of the risk and decide.",
+        "Steps to reproduce must be precise enough that anyone can repeat them and see the vulnerability themselves."
+      ]
+    },
+    "50": {
+      "q": "How do you calculate the severity of a vulnerability? Have you used a CVSS calculator before?",
+      "wrong": "I judge by feel: if the vulnerability looks dangerous, it's critical.",
+      "reaction": "Feel is not a standard. There is an official system called CVSS that calculates the score from specific factors, and everyone understands it the same way.",
+      "thought": "A formula instead of a feeling. Much fairer.",
+      "takeaway": [
+        "CVSS is a global standard that produces a score from 0.0 to 10.0, and from it the rating: low, medium, high or critical.",
+        "Its main factors: how the attack happens (network? local?), its complexity, whether it needs privileges or user interaction, and its impact on confidentiality, integrity and availability.",
+        "The calculator takes these answers and produces the score and the text vector that goes in the report.",
+        "The score is standardized globally, but a company's context can raise or lower the real priority of the fix."
+      ]
+    },
+    "51": {
+      "q": "What do you know about Android application penetration testing? And what are the basic steps to test the security of a mobile app?",
+      "wrong": "The same steps as web exactly: I open the app and try SQL injection in the first field.",
+      "reaction": "Mobile is a different world: the app itself is on the user's device, and there are extra layers on top of the web logic.",
+      "thought": "So the target isn't only the server. The app itself is a target.",
+      "takeaway": [
+        "Mobile testing has two sides: analyzing the app itself (code and local storage) and analyzing its communication with the server (the APIs).",
+        "Steps: decompile the APK and review the code and permissions, inspect local storage (is sensitive data stored properly?), and intercept traffic with a proxy.",
+        "Intercepting traffic needs bypassing SSL pinning if it exists, which is the topic of the next episode.",
+        "Basic tools: JADX to decompile code, MobSF for automated analysis, Burp for traffic, and Frida for runtime manipulation.",
+        "A rooted device or an emulator makes deep inspection easier, but testing should also cover the app's behavior on regular devices."
+      ]
+    },
+    "52": {
+      "q": "What alternatives to Frida exist for bypassing root detection or SSL pinning in an authorized security test? And what commercial solutions do companies use for this protection?",
+      "wrong": "Frida is the only way. If it doesn't work, the app can't be tested.",
+      "reaction": "No. There are many older and simpler methods, and at the same time commercial protection solutions that make all of them harder.",
+      "thought": "A real arms race: a shield, then an arrow, then a heavier shield.",
+      "takeaway": [
+        "Alternatives to Frida: modifying the APK and rebuilding it (smali patching), ready-made tools like objection (built on Frida but simpler), and Xposed modules like SSLUnpinning.",
+        "Sometimes the simplest solution is a debug build of the app, or Android network settings that allow user certificates.",
+        "Commercial protection solutions: RASP and app shielding such as Guardsquare (DexGuard), Promon and AppSealing, which detect root, tampering and debuggers.",
+        "Having this protection is not the end of the test: it changes the method and the effort, and tampering in an authorized environment is a normal part of the assessment."
+      ]
+    },
+    "53": {
+      "q": "How do you enable Developer options on an Android device?",
+      "wrong": "You download a root app from the store and it enables it by itself.",
+      "reaction": "No, and no rooting needed. The feature is part of the system, and it opens with seven taps on the build number.",
+      "thought": "Seven taps? I was going to root the device for it.",
+      "takeaway": [
+        "Steps: Settings, then About phone, then tap Build number 7 times until the activation message appears.",
+        "After that, the Developer options menu appears in Settings (its location varies by manufacturer).",
+        "One of the most important options for testing is USB debugging, which lets ADB talk to the device from the computer.",
+        "Security warning: leaving USB debugging on for a personal device is a risk, so turn it off when you are done."
+      ]
+    },
+    "54": {
+      "q": "What is the difference between the less, grep and cat commands in Linux?",
+      "wrong": "All three print the file on the screen. The difference is cosmetic.",
+      "reaction": "No. One shows everything at once, one lets you scroll through freely, and one searches for specific text.",
+      "thought": "cat dumps, less scrolls, grep finds.",
+      "takeaway": [
+        "cat: prints the whole file at once, suitable only for small files.",
+        "less: opens the file page by page with navigation and search, best for large files like logs.",
+        "grep: searches for lines that contain a given pattern. It does not display files at all.",
+        "The well-known combo: cat file | grep pattern, or better, grep pattern file directly."
+      ]
+    },
+    "55": {
+      "q": "Where are log files usually located in Linux? And where are the configuration files?",
+      "wrong": "Everything is in the home directory of the current user.",
+      "reaction": "No. The system has fixed locations: logs are in /var/log and configuration is in /etc.",
+      "thought": "var/log and etc. Two locations to memorize.",
+      "takeaway": [
+        "Logs: /var/log. The most important are syslog or messages for the system, and auth.log or secure for login attempts.",
+        "Configuration: /etc. Each program has its files here (such as /etc/ssh/sshd_config).",
+        "From a security view: auth.log tells you who tried to log in and when, the first place to look after any incident.",
+        "Knowing these locations is the basis for reading evidence: a deleted or modified log is a sign in itself."
+      ]
+    },
+    "56": {
+      "q": "If you are on a login page, which attack scenarios do you think of?",
+      "wrong": "I try admin and admin123. If they work, we're done.",
+      "reaction": "That is just the first try. A login page has many more scenarios than guessing the password.",
+      "thought": "One small page, and all of this is on it?",
+      "takeaway": [
+        "Credential guessing: brute force and credential stuffing. The question is whether there is rate limiting or lockout.",
+        "Error messages: if they distinguish between 'email not found' and 'wrong password', they help with user enumeration.",
+        "Injection: SQL injection and NoSQL injection in the login fields.",
+        "The password reset flow: weak or guessable tokens, or information leaks in its responses.",
+        "Missing protections: no MFA, session cookies without HttpOnly and Secure, and not renewing the session after login."
+      ]
+    },
+    "57": {
+      "q": "If you are on a profile page with file upload, password change and personal data, what would you test?",
+      "wrong": "I upload a picture and change the name. If they work, the site is fine.",
+      "reaction": "Those features do work. The question is what can happen if you use them wrongly, and each feature has its own vulnerabilities.",
+      "thought": "Three features on one page. That means three fronts.",
+      "takeaway": [
+        "File upload: can an executable file (a web shell) be uploaded? Can the type and extension checks be bypassed? Is the storage path visible?",
+        "Password change: does it ask for the old password? Is there rate limiting? Does the change end other sessions?",
+        "Personal data: stored XSS in the name? IDOR by changing the user id? Mass assignment of fields that should not be editable, like the role?",
+        "The rule: every feature has its known vulnerabilities, and testing means running through that list for each feature."
+      ]
+    },
+    "58": {
+      "q": "If you are on a checkout or payments page in an online store, what would you test?",
+      "wrong": "I complete a purchase with a test card and see if it works.",
+      "reaction": "A test purchase is one step, but the real vulnerabilities are in manipulating the process itself: price, quantity and steps.",
+      "thought": "The shop does the math. Where could it be calculated wrongly?",
+      "takeaway": [
+        "Price or quantity manipulation: negative values, fractions, or editing the price in the request. The server must calculate the price itself and not trust what it receives.",
+        "Skipping steps: reaching the confirmation page directly without paying (a business logic flaw).",
+        "IDOR on orders: viewing or changing another user's orders by changing the order number.",
+        "Race conditions: using the same coupon or balance more than once at the same moment.",
+        "Payment integration: is the payment gateway's response verified on the server, or does it take the client's word?"
+      ]
+    },
+    "59": {
+      "q": "If you are testing the add to cart feature or the coupon feature, which attacks would you try?",
+      "wrong": "I add a product to the cart and use a coupon. If they work, it's fine.",
+      "reaction": "They work for a normal user. The question is how they work with someone playing with the values.",
+      "thought": "A coupon twice? A negative quantity? That wasn't on my mind.",
+      "takeaway": [
+        "The cart: negative or fractional quantities, changing the price or the product id in the request, and adding products that do not exist.",
+        "The coupon: using it more than once, combining it with other coupons (stacking), or using it after it expires.",
+        "Guessing coupon codes: if codes are predictable (such as SUMMER2024), they can be collected without entitlement.",
+        "The shared rule: any value that comes from the client must be validated by the server. The interface is not a guard."
+      ]
+    },
+    "60": {
+      "q": "If I give you just an IP address, what would you do?",
+      "wrong": "I ping it. If it replies, it's up, and that's all.",
+      "reaction": "Ping is an innocent start, but the IP is the address for a whole investigation: what is running on it and what is open?",
+      "thought": "One number, and it opens a whole investigation.",
+      "takeaway": [
+        "Host discovery: is the machine alive? (ping, or nmap -sn if ping is blocked).",
+        "Port scanning with Nmap: which ports are open, which services run and their versions (-sV), and the operating system (-O).",
+        "Investigate each service: old versions with known vulnerabilities? Default settings? Exposed login pages?",
+        "Side information: who does the IP belong to (whois), and are there domain names linked to it?",
+        "All of this within the authorized testing scope: scanning without permission is a red line."
+      ]
+    },
+    "61": {
+      "q": "If you spend a whole day testing a web application and find no vulnerabilities, what do you do? And what do you put in the report?",
+      "wrong": "I tell the client the site is 100% secure and has no problems at all.",
+      "reaction": "There is no such thing as 100% secure. No findings means that what was done in that time found nothing, and the report says exactly that.",
+      "thought": "A report with no findings is not empty. It has work worth reporting.",
+      "takeaway": [
+        "Do not invent findings: credibility matters more than a full report.",
+        "The report documents: the scope that was covered, the areas that were tested, the methodology and tools, and the time spent.",
+        "A 'no vulnerabilities' result is stated like this: no vulnerabilities were found within the scope and time of the test. It is not a guarantee of permanent security.",
+        "Suggestions for next steps: a wider scope, more time, login credentials (authenticated testing), or a code review.",
+        "Improvement notes are acceptable: things that are not vulnerabilities but can be improved (hardening), clearly labeled as not vulnerabilities."
+      ]
+    },
+    "62": {
+      "q": "If you are the only information security engineer in the company and you are asked to secure a mobile application before its production launch, what teams, tools, resources and requirements would you need?",
+      "wrong": "I do a quick penetration test by myself in two days and tell them it's ready.",
+      "reaction": "Securing before launch is a project, not two days: it needs people, processes, tools and clear requirements, and your role is to coordinate them.",
+      "thought": "I was going to carry it alone. This needs a small army.",
+      "takeaway": [
+        "Teams needed: the development team (fixes and changes), DevOps (environments and secrets), QA (regression testing), and an internal or external security testing team.",
+        "Tools: automated analysis (MobSF), traffic interception (Burp), dynamic analysis (Frida), and vulnerability management to track fixes.",
+        "Resources: devices and emulators, a staging environment that matches production, and standards like OWASP MASVS as a reference for requirements.",
+        "Requirements: formal authorization and a clear scope, a timeline before launch, a channel for reporting vulnerabilities, and acceptance criteria (for example, no open high-severity issues).",
+        "Your role as the only engineer: set the standard and priorities and do the final review, not do everything by hand."
+      ]
+    },
+    "63": {
+      "q": "The classic opening question: introduce yourself in one minute.",
+      "wrong": "I'm a hard-working person, I work well under pressure, and I really love this job!",
+      "reaction": "That is very generic. Anyone could say it, and it says nothing about actual work.",
+      "thought": "Everything I prepared about the terminal flew out of my head.",
+      "takeaway": [
+        "The simplest structure: present, past, future. Current focus first, then experience or a project related to the role, and finally why this role is the next step.",
+        "About one minute is enough, with no personal details and no full life story.",
+        "Every sentence should connect to the job in front of you, not general traits like 'hard-working'.",
+        "Why: this answer is the first impression, and it decides which direction the HR interviewer continues in."
+      ]
+    },
+    "64": {
+      "q": "Why did you choose the cybersecurity field in the first place?",
+      "wrong": "Honestly, because the salaries are good and the field is trending right now!",
+      "reaction": "Honesty is good, but this answer says the motivation is external and fades quickly.",
+      "thought": "I wish I had said anything other than 'trending'.",
+      "takeaway": [
+        "There needs to be a real, specific reason: curiosity from a hacking story, a first CTF, a university project.",
+        "Connect the reason to staying power: what still motivates you in day-to-day work, not just the field's image from outside.",
+        "Why: HR asks to measure whether the motivation will last through hard work, or whether the first boredom will make someone leave."
+      ]
+    },
+    "65": {
+      "q": "Over your university years, what have you actually done in security?",
+      "wrong": "I took a lot of courses, but I haven't done anything practical yet.",
+      "reaction": "Many courses but no application, so the knowledge stops at theory.",
+      "thought": "The courses I was proud of suddenly became a weak point.",
+      "takeaway": [
+        "Actions matter more than attendance: labs, CTFs, a graduation project, write-ups, community contribution.",
+        "Give specific numbers: how many challenges solved, how many labs completed, not just 'a lot'.",
+        "If there is little so far, explain the plan in progress now instead of apologizing.",
+        "Why: the question separates those who learn from those who apply. The job needs both, but application is the proof."
+      ]
+    },
+    "66": {
+      "q": "Tell us more about the trainings you took part in.",
+      "wrong": "I attended every training on my CV and got the certificates!",
+      "reaction": "Certificates are nice, but the question is about what you learned, not about attendance.",
+      "thought": "I thought the number of certificates was what gets measured.",
+      "takeaway": [
+        "Choose one or two trainings related to the role, not a full list.",
+        "For each training: what you learned, and where you applied it (a project, a lab, a challenge).",
+        "A certificate is evidence of attendance. Application is evidence of benefit. Show the second.",
+        "Why: HR looks for a habit of active learning, not collecting certificates."
+      ]
+    },
+    "67": {
+      "q": "Tell me about a challenge you faced and how you solved it.",
+      "wrong": "Thankfully, no real challenges have come up so far!",
+      "reaction": "That answer says either not enough experience, or no awareness of the problems that happened.",
+      "thought": "There were surely challenges, but I hadn't prepared one for this moment.",
+      "takeaway": [
+        "Use STAR: the situation, the task, the steps you took in detail, and the result.",
+        "Pick a real challenge, even a small one: a hard bug, a stuck lab, a delayed project.",
+        "Focus on your personal role in the solution, not the whole team's work.",
+        "Why: the question measures how you solve problems under pressure, and 'no challenges' prevents that measurement completely."
+      ]
+    },
+    "68": {
+      "q": "If you have many tasks and all of them have deadlines, how do you handle it?",
+      "wrong": "I work on all of them at the same time so I can finish them together!",
+      "reaction": "Multitasking loses focus and delays everything instead of speeding it up.",
+      "thought": "I thought that was the answer that shows the most effort.",
+      "takeaway": [
+        "Priorities first: what is most important and closest to its deadline, and work on them one at a time.",
+        "Break the big task into small steps with set times.",
+        "If a deadline will be missed no matter what, tell people early instead of surprising them.",
+        "Why: the question measures organization and communication, which matter more than raw speed."
+      ]
+    },
+    "69": {
+      "q": "Do you prefer to work in a team or alone?",
+      "wrong": "Alone, of course. Teamwork has a lot of drama!",
+      "reaction": "That answer closes a door, and security work is all coordination and escalation between teams.",
+      "thought": "The truth came out before I thought about it.",
+      "takeaway": [
+        "The strong answer is flexibility: comfortable with both, depending on the nature of the task.",
+        "Prepare an example for each style: a CTF or group project, and individual research or a lab.",
+        "In security, escalation, documentation and sharing information are teamwork by nature.",
+        "Why: the question measures fit with the work environment, and a flat answer in either direction is a warning sign."
+      ]
+    },
+    "70": {
+      "q": "What do you expect working inside the team to be like?",
+      "wrong": "I expect someone to train me on everything step by step!",
+      "reaction": "Training happens, but only within limits. Self-reliance is the base from the first week.",
+      "thought": "The school picture is still running in my head.",
+      "takeaway": [
+        "A realistic expectation: onboarding at the start, and then responsibility that grows gradually.",
+        "The smart question is asked after trying to research it yourself, not before.",
+        "Document what you learn from day one. Documentation is a habit that is measured in juniors.",
+        "Why: the question shows whether expectations are realistic or will turn into frustration after a month."
+      ]
+    },
+    "71": {
+      "q": "Do you prefer working on-site or online?",
+      "wrong": "Online, of course. Commuting is a waste of time!",
+      "reaction": "That answer looks only for comfort, and the question is about productivity and commitment.",
+      "thought": "Nobody said a personal preference could be a wrong answer. Or can it?",
+      "takeaway": [
+        "Answer honestly, but connect the answer to productivity, not comfort.",
+        "Each model has advantages: the office for fast learning from the team, and remote for deep focus.",
+        "State your commitment to the company's system, whichever it is, along with a reasoned preference.",
+        "Why: the question measures flexibility and seriousness. It is not asking you to pick a personal opinion."
+      ]
+    },
+    "72": {
+      "q": "What do you know about the company? And why are you interested in working here?",
+      "wrong": "I found out about the job from a LinkedIn ad last night!",
+      "reaction": "So there was no research and no real interest. This interview is just an experiment.",
+      "thought": "I should have opened their website before I went to sleep.",
+      "takeaway": [
+        "Research before the interview: the company's field, its products or services, and any recent news about it.",
+        "Connect your skills to their stated needs in the job description.",
+        "'Why here' needs a specific answer about this company in particular, not 'any security job'.",
+        "Why: prior interest separates someone applying everywhere from someone applying here on purpose."
+      ]
+    },
+    "73": {
+      "q": "What is your expected salary?",
+      "wrong": "Any number the company sees as suitable. I won't negotiate!",
+      "reaction": "That way the real value is lost, and negotiation was available and is now gone.",
+      "thought": "I hadn't prepared a number.",
+      "takeaway": [
+        "Know the expected range for the role and level a few days before the interview.",
+        "Answer with a range, not one number, and decide in advance the minimum below which you will not accept.",
+        "Ask about the full package: allowances, insurance, training, annual review. The number alone is not the picture.",
+        "If the offer is below your minimum, ask for time to think instead of accepting immediately or rejecting hastily.",
+        "Why: polite negotiation shows awareness of your value, and no respectable company counts it against anyone."
+      ]
+    },
+    "74": {
+      "q": "What is your plan after the internship ends?",
+      "wrong": "I don't know yet. I'll see where life takes me!",
+      "reaction": "A completely open plan suggests the internship itself had no goal.",
+      "thought": "I saw the internship as the goal. It was a question about what comes after.",
+      "takeaway": [
+        "Show a clear direction: going deeper in a specific track such as red teaming or AppSec.",
+        "Mention a specific next step: a certification, a project, a learning path with a date.",
+        "If the company has a permanent opportunity, state your interest in it openly.",
+        "Why: the company invests time in training, and wants to see where that return is going."
+      ]
+    },
+    "1": {
+      "q": "A quick one: what is the CIA Triad?",
+      "wrong": "You mean the American intelligence agency, right? I've seen a lot of movies about it!",
+      "reaction": "No. Here CIA means Confidentiality, Integrity and Availability.",
+      "thought": "Oh no. That was the first lecture of the course.",
+      "takeaway": [
+        "Confidentiality: data can only be seen by people who are allowed to access it (for example, through encryption).",
+        "Integrity: data cannot be changed or tampered with without us noticing (for example, using hashing).",
+        "Availability: the service stays up when it is needed (protection from attacks like DDoS).",
+        "Every security decision at work comes back to one of these three."
+      ]
+    },
+    "2": {
+      "q": "A question that comes up a lot: what is Active Directory?",
+      "wrong": "It's a Windows program that organizes employee files on the server.",
+      "reaction": "Close to Windows, but no. It is centralized identity management.",
+      "thought": "I should have just said LDAP.",
+      "takeaway": [
+        "Active Directory is a Microsoft service that manages users, devices and permissions from one central place (the Domain Controller).",
+        "It uses protocols like LDAP for queries and Kerberos for authentication.",
+        "It applies the same policies to all company devices (Group Policy).",
+        "Compromising AD means taking over the whole network, so it is a main target in any real attack."
+      ]
+    },
+    "3": {
+      "q": "A term people use everywhere: what is Data Masking?",
+      "wrong": "It's a type of encryption for sensitive data like passwords.",
+      "reaction": "No. Encryption can be reversed with a key. Masking cannot.",
+      "thought": "I thought it was just encryption under another name.",
+      "takeaway": [
+        "Data Masking hides sensitive data by replacing it with fake data that still looks realistic (like a made-up card number).",
+        "It is common in development and testing environments, so teams don't work on real customer data.",
+        "It is irreversible: there is no key that brings the original back, unlike encryption.",
+        "It is required by compliance standards like GDPR and PCI, because real data should not leave its place."
+      ]
+    }
+  }
+}
