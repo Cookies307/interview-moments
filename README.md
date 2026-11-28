@@ -24,12 +24,7 @@ Had a real offensive security interview? Share the questions you were asked:
 1. **Email your proof first.** Send proof that the interview really happened (an interview invite email, a WhatsApp message, or similar) to **00xc00kie@gmail.com**, with the position in the subject line. Hide company names and sensitive details. Proof is checked privately and never published.
 2. **Fill in the [submission form](https://github.com/Cookies307/interview-moments/issues/new?template=submit-questions.yml)** with the position and all the questions from that interview.
 
-Submissions are reviewed every **Tuesday**. If the proof checks out, the questions become new episodes; if not, the submission is closed. All submissions are cleared after each weekly update.
-
-## Tech stack
-
-- [Astro](https://astro.build) static site (no server, no database)
-- Deployed to GitHub Pages with GitHub Actions
+Submissions are reviewed **weekly**. If the proof checks out, the questions become new episodes; if not, the submission is closed. All submissions are cleared after each weekly update.
 
 ## Project structure
 
@@ -69,5 +64,3 @@ The site uses relative links only, so the built `dist/` folder also works when o
 Every push to `main` runs the workflow in `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to GitHub Pages. In the repository settings, Pages is set to use **GitHub Actions** as its source.
 
 ## Languages
-
-Every page contains both languages. A small script in `src/layouts/Base.astro` shows the selected one, switches the page direction (right-to-left for Arabic, left-to-right for English) and stores the choice in `localStorage`. Arabic is the default. To change English wording, edit `src/data/episodes.en.json` (episodes) or `src/lib/i18n.ts` (buttons and labels).
