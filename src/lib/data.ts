@@ -49,6 +49,11 @@ export interface EpisodeEn {
 export const EN_EPISODES = enData.episodes as Record<string, EpisodeEn>;
 export const SERIES_EN = enData.series as { tagline: string };
 
+// Number shown to readers: HR episodes restart from 1 (internal n and URLs unchanged).
+const HR_AXIS = 14;
+const HR_OFFSET = Math.min(...(episodesData.episodes as Episode[]).filter((e) => e.axis === HR_AXIS).map((e) => e.n)) - 1;
+export const dispNum = (e: Episode): number => (e.axis === HR_AXIS ? e.n - HR_OFFSET : e.n);
+
 export const posSlug = (i: number) => `pos-${i + 1}.html`;
 
 export const AXIS_EN: Record<number, string> = {
