@@ -9,7 +9,7 @@ body:
         Thank you for sharing! One submission = one real interview. How it works:
 
         1. **Email your proof first.** Send proof that this interview really happened (an interview invite email, a WhatsApp message, or similar) to **00xc00kie@gmail.com**, with the position in the subject line. Hide company names and any sensitive details. **Do not paste or attach proof here** - issues are public and visible to everyone.
-        2. **Fill in this form** with the position and all the questions you were asked.
+        2. **Fill in this form** with the position and all the questions you were asked. Mark each question as **[Tech]** or **[HR]**.
         3. **Weekly review.** If the proof checks out, the questions are added to the site as new episodes; if not, the submission is closed. All submissions are cleared after each weekly update.
   - type: checkboxes
     id: proof
@@ -33,9 +33,10 @@ body:
     id: questions
     attributes:
       label: Questions you were asked
-      description: All the questions from this interview, one per line. Write them as they were asked, and hide anything company-specific.
+      description: All the questions from this interview, one per line, each starting with [Tech] for a technical question or [HR] for an HR question. Write them as they were asked, and hide anything company-specific.
       placeholder: |
-        What is the CIA Triad?
-        What is the difference between symmetric and asymmetric encryption?
+        [Tech] What is the CIA Triad?
+        [Tech] What is the difference between symmetric and asymmetric encryption?
+        [HR] Why do you want to work in information security?
     validations:
       required: true
