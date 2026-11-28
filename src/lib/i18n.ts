@@ -39,6 +39,12 @@ export const UI = {
     ar: 'الشخصيات مش ناس حقيقية. أسماء الوظايف زي ما بتتكتب في إعلانات الشغل، من غير أسماء شركات ولا تواريخ.',
     en: 'The characters are not real people. Job titles are written as they appear in job ads, with no company names or dates.',
   },
+  submitTitle: { ar: 'اتسألت سؤال في إنترفيو حقيقي؟', en: 'Had a real offensive security interview?' },
+  submitText: {
+    ar: 'ابعت الأسئلة اللي اتسألتها وممكن تتحول لحلقات جديدة. الإرسالات بتتراجع كل يوم تلات.',
+    en: 'Send the questions you were asked and they can become new episodes. Submissions are reviewed every Tuesday.',
+  },
+  submitBtn: { ar: 'أضيف سؤالك', en: 'Add a question' },
   filterByPos: { ar: 'فلترة حسب الوظيفة', en: 'Filter by position' },
   navLabel: { ar: 'التنقل بين الحلقات', en: 'Episode navigation' },
 } as const;

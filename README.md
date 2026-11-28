@@ -17,6 +17,15 @@ A collection of questions that were actually asked in offensive security intervi
 
 The goal is to help anyone preparing for an interview in this field practice on real questions in a light, fun way.
 
+## Submit a question
+
+Had a real offensive security interview? Share the questions you were asked:
+
+1. **Email your proof first.** Send proof that the interview really happened (an interview invite email, a WhatsApp message, or similar) to **00xc00kie@gmail.com**, with the position in the subject line. Hide company names and sensitive details. Proof is checked privately and never published.
+2. **Fill in the [submission form](https://github.com/Cookies307/interview-moments/issues/new?template=submit-questions.yml)** with the position and all the questions from that interview.
+
+Submissions are reviewed every **Tuesday**. If the proof checks out, the questions become new episodes; if not, the submission is closed. All submissions are cleared after each weekly update.
+
 ## Tech stack
 
 - [Astro](https://astro.build) static site (no server, no database)
@@ -27,6 +36,7 @@ The goal is to help anyone preparing for an interview in this field practice on 
 ```
 .
 ├── .github/workflows/deploy.yml   # build and deploy to GitHub Pages on every push to main
+├── .github/ISSUE_TEMPLATE/        # the question submission form
 ├── public/                        # static assets (favicon, character images)
 ├── src/
 │   ├── components/                # Episode and episode list components

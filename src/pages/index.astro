@@ -71,6 +71,11 @@ const first = EPS.length ? epHref(EPS[0]) : '#';
   <img class="hero" src="images/hr-hero.jpg" alt="رسم توضيحي: محاورة الـ HR والكانديدت على مكتب الإنترفيو" data-alt-en="Illustration: the HR interviewer and the candidate at the interview desk">
   <a class="start" href="axis-14.html"><Fragment set:html={t('startHr')} /></a>
   <hr class="sep">
+  <section class="filterbar" aria-label="إضافة سؤال" data-aria-en="Add a question">
+    <h2><Fragment set:html={t('submitTitle')} /></h2>
+    <p class="section-sub"><Fragment set:html={t('submitText')} /></p>
+    <a class="btn-view submit-link" href="https://github.com/Cookies307/interview-moments/issues/new?template=submit-questions.yml"><Fragment set:html={t('submitBtn')} /></a>
+  </section>
   <p class="note"><Fragment set:html={t('note')} /></p>
 </main>
 </Base>

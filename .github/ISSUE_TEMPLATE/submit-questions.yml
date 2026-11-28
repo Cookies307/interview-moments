@@ -1,0 +1,41 @@
+name: Submit interview questions
+description: Had a real offensive security interview? Share the questions you were asked.
+title: "[Submission]: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing! One submission = one real interview. How it works:
+
+        1. **Email your proof first.** Send proof that this interview really happened (an interview invite email, a WhatsApp message, or similar) to **00xc00kie@gmail.com**, with the position in the subject line. Hide company names and any sensitive details. **Do not paste or attach proof here** - issues are public and visible to everyone.
+        2. **Fill in this form** with the position and all the questions you were asked.
+        3. **Review every Tuesday.** If the proof checks out, the questions are added to the site as new episodes; if not, the submission is closed. All submissions are cleared after each weekly update.
+  - type: checkboxes
+    id: proof
+    attributes:
+      label: Proof of a real interview
+      description: Proof is mandatory. Email it before submitting; never attach it to this form.
+      options:
+        - label: I have emailed my proof to 00xc00kie@gmail.com, with the position in the subject line.
+          required: true
+        - label: I have hidden company names and sensitive details in the proof and in the questions below.
+          required: true
+  - type: input
+    id: position
+    attributes:
+      label: Position
+      description: The position this interview was for (for example, Junior Penetration Tester or Red Teaming Internship).
+      placeholder: "Junior Penetration Tester"
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: Questions you were asked
+      description: All the questions from this interview, one per line. Write them as they were asked, and hide anything company-specific.
+      placeholder: |
+        What is the CIA Triad?
+        What is the difference between symmetric and asymmetric encryption?
+    validations:
+      required: true
