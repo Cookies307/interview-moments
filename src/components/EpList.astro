@@ -1,0 +1,17 @@
+---
+import { epHref, type Episode } from '../lib/data';
+
+interface Props {
+  eps: Episode[];
+  pos?: number; // links carry ?pos=N so episode nav stays in the position
+  axis?: number; // links carry ?axis=N so episode nav stays in the topic
+}
+const { eps, pos, axis } = Astro.props;
+const href = (e: Episode) =>
+  pos ? `${epHref(e)}?pos=${pos}` : axis ? `${epHref(e)}?axis=${axis}` : epHref(e);
+---
+<ul class="eplist">
+  {eps.map((e) => (
+    <li><a class="ep" href={href(e)}><span class="n">{String(e.n).padStart(2, '0')}</span> الحلقة {e.n}</a></li>
+  ))}
+</ul>

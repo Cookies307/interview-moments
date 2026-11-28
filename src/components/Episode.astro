@@ -1,0 +1,94 @@
+---
+import { AXES_BY_ID, EPS, navCtx, posLine, type Episode as Ep } from '../lib/data';
+import { rt } from '../lib/text';
+
+interface Props {
+  e: Ep;
+}
+const { e } = Astro.props;
+const ax = AXES_BY_ID[e.axis];
+const prev = EPS.find((p) => p.n === e.n - 1);
+const next = EPS.find((p) => p.n === e.n + 1);
+const nn = (n: number) => String(n).padStart(2, '0');
+const interviewer =
+  e.axis === 14
+    ? '<img class="char avatar" src="../images/hr-avatar.png" alt="محاورة الـ HR">'
+    : '<img class="char avatar" src="../images/interviewer-avatar.png" alt="المحاور">';
+const candidate = '<img class="char avatar" src="../images/candidate-avatar.png" alt="الكانديدت">';
+const takeaway = e.takeaway.map((t) => `<p>${rt(t)}</p>`).join('');
+const navjson = JSON.stringify(navCtx(e));
+---
+<main class="card">
+  <p class="crumb"><a href="../index.html">الرئيسية</a> &lsaquo; <a href={`../axis-${ax.id}.html`}>{ax.name}</a></p>
+  <h1 class="episode">الحلقة {e.n}</h1>
+  <div class="grid">
+    <figure class="panel">
+      <div class="scene">
+        <div class="bubble" set:html={rt(e.q)}></div>
+        <Fragment set:html={posLine(e)} />
+        <div class="chars"><Fragment set:html={interviewer + candidate} /></div>
+      </div>
+      <figcaption class="caption">المشهد 1: السؤال</figcaption>
+    </figure>
+    <figure class="panel">
+      <div class="scene">
+        <div class="bubble end" set:html={rt(e.wrong)}></div>
+        <div class="chars"><Fragment set:html={interviewer + candidate} /></div>
+      </div>
+      <figcaption class="caption">المشهد 2: الإجابة الواثقة</figcaption>
+    </figure>
+    <figure class="panel quiet">
+      <div class="scene">
+        <div class="bubble" set:html={rt(e.reaction)}></div>
+        <div class="bubble thought end" set:html={rt(e.thought)}></div>
+        <div class="chars"><Fragment set:html={interviewer + candidate} /></div>
+      </div>
+      <figcaption class="caption">المشهد 3: لحظة الصمت</figcaption>
+    </figure>
+    <figure class="panel takeaway">
+      <div class="takeaway-body"><p class="takeaway-title">الخلاصة</p><Fragment set:html={takeaway} /></div>
+      <figcaption class="caption">المشهد 4: الخلاصة</figcaption>
+    </figure>
+  </div>
+  <nav class="nav" aria-label="التنقل بين الحلقات" data-navctx={navjson}>
+    {prev
+      ? <a class="btn" id="prevbtn" href={`${nn(e.n - 1)}.html`}>الحلقة اللي فاتت</a>
+      : <span class="btn disabled" id="prevbtn" aria-disabled="true">الحلقة اللي فاتت</span>}
+    <a class="btn" href="../index.html">الرئيسية</a>
+    {next
+      ? <a class="btn" id="nextbtn" href={`${nn(e.n + 1)}.html`}>الحلقة الجاية</a>
+      : <span class="btn disabled" id="nextbtn" aria-disabled="true">الحلقة الجاية</span>}
+  </nav>
+  {(
+    <script is:inline>
+      (function () {
+        var nav = document.querySelector('nav.nav');
+        if (!nav) return;
+        var raw = nav.getAttribute('data-navctx');
+        if (!raw) return;
+        var q = new URLSearchParams(location.search);
+        var map = JSON.parse(raw);
+        var ctx = null;
+        var pos = q.get('pos');
+        var axis = q.get('axis');
+        if (pos && map.pos) ctx = map.pos[pos];
+        if (!ctx && axis && map.axis) ctx = map.axis[axis];
+        if (!ctx) return;
+        function setBtn(id, href, label) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          var a = document.createElement('a');
+          a.className = 'btn';
+          a.id = id;
+          a.href = href;
+          a.textContent = label;
+          el.replaceWith(a);
+        }
+        if (ctx.prev) setBtn('prevbtn', ctx.prev, 'الحلقة اللي فاتت');
+        else setBtn('prevbtn', ctx.back, ctx.backLabel);
+        if (ctx.next) setBtn('nextbtn', ctx.next, 'الحلقة الجاية');
+        else setBtn('nextbtn', ctx.back, ctx.backLabel);
+      })();
+    </script>
+  )}
+</main>

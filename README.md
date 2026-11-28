@@ -1,0 +1,57 @@
+# Interview Moments
+
+Real offensive security interview questions, told as short comic episodes.
+
+**Live site:** https://cookies307.github.io/interview-moments/
+
+> **Language note:** the site content (questions, episodes and takeaways) is written in **Arabic** (Egyptian dialect), with technical terms kept in English. This repository, its documentation and its code are in English.
+
+## What is this?
+
+A collection of questions that were actually asked in offensive security interviews, with no company names and no dates, reworded in a general way and turned into comic episodes:
+
+- 74 episodes: 62 technical questions in 13 topics (Networks & Protocols first, ordered from easy to hard) and 12 HR questions
+- Each episode has four panels: the question, a confident but wrong answer, the awkward silence, and a short takeaway
+- The home page can filter episodes by job position and by topic
+
+The goal is to help anyone preparing for an interview in this field practice on real questions in a light, fun way.
+
+## Tech stack
+
+- [Astro](https://astro.build) static site (no server, no database)
+- Deployed to GitHub Pages with GitHub Actions
+
+## Project structure
+
+```
+.
+├── .github/workflows/deploy.yml   # build and deploy to GitHub Pages on every push to main
+├── public/                        # static assets (favicon, character images)
+├── src/
+│   ├── components/                # Episode and episode list components
+│   ├── data/
+│   │   ├── episodes.json          # all episodes, topics and series info
+│   │   └── positions.json         # which job positions each question was asked for
+│   ├── layouts/Base.astro         # page layout and styles
+│   ├── lib/                       # data helpers and text rendering
+│   └── pages/                     # home, topic, position and episode pages
+├── astro.config.mjs
+└── package.json
+```
+
+## Run locally
+
+Requires Node.js 18.20+ (22 recommended).
+
+```bash
+npm install
+npm run dev       # dev server at http://localhost:4321
+npm run build     # static output in dist/
+npm run preview   # preview the production build
+```
+
+The site uses relative links only, so the built `dist/` folder also works when opened straight from disk or served from a sub-path.
+
+## Deployment
+
+Every push to `main` runs the workflow in `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to GitHub Pages. In the repository settings, Pages is set to use **GitHub Actions** as its source.

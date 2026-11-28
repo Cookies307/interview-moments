@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import { AXES, AXIS_EN, EPS, POS_ORDER, SERIES, epHref, posSlug } from '../lib/data';
+import { rt } from '../lib/text';
+
+const techAxes = AXES.filter((a) => a.id <= 13);
+const first = EPS.length ? epHref(EPS[0]) : '#';
+---
+<Base title="Interview Moments" prefix="">
+<main class="card">
+  <h1>{SERIES.title}</h1>
+  <p class="fact" set:html={rt(SERIES.tagline)}></p>
+  <section class="filterbar" aria-label="فلترة الأسئلة">
+    <h2>فلترة الأسئلة</h2>
+    <div class="fselects">
+      <label for="fpos">حسب الوظيفة
+        <select id="fpos" dir="ltr">
+          <option value="" selected>اختر الوظيفة…</option>
+          <option value="all">كل الوظايف</option>
+          {POS_ORDER.map((p, i) => <option value={posSlug(i)}>{p}</option>)}
+        </select>
+      </label>
+      <label for="ftopic">حسب الـ Topic
+        <select id="ftopic" dir="ltr">
+          <option value="" selected>اختر الـ Topic…</option>
+          <option value="all">كل الـ Topics</option>
+          {techAxes.map((a) => <option value={`axis-${a.id}.html`}>{AXIS_EN[a.id]}</option>)}
+          <option value="axis-14.html">HR</option>
+        </select>
+      </label>
+      <button class="btn-view" id="fgo" type="button" disabled>عرض</button>
+    </div>
+    <script is:inline>
+      (function () {
+        var fpos = document.getElementById('fpos');
+        var ftopic = document.getElementById('ftopic');
+        var fgo = document.getElementById('fgo');
+        if (!fpos || !ftopic || !fgo) return;
+        function sync(changed, other) {
+          if (changed.value) other.value = '';
+          fgo.disabled = !(fpos.value || ftopic.value);
+        }
+        fpos.addEventListener('change', function () { sync(fpos, ftopic); });
+        ftopic.addEventListener('change', function () { sync(ftopic, fpos); });
+        fgo.addEventListener('click', function () {
+          var v = fpos.value || ftopic.value;
+          if (!v) return;
+          if (v === 'all') {
+            var t = document.getElementById('tech');
+            if (t) t.scrollIntoView();
+            return;
+          }
+          location.href = v;
+        });
+      })();
+    </script>
+  </section>
+  <img class="hero" src="images/comic-hero-neutral.jpg" alt="رسم توضيحي: المحاور التقني والكانديدت على مكتب الإنترفيو">
+  <a class="start" href={first}>ابدأ من الحلقة 1</a>
+  <h2 class="section-title" id="tech">القسم التقني</h2>
+  <p class="section-sub">62 حلقة في 13 Topic، مرتبة من الأساسيات للسيناريوهات العملية</p>
+  <div class="axes">
+    {techAxes.map((a) => (
+      <a class="axis" style="background:#f5e3e0" href={`axis-${a.id}.html`}><span class="name" dir="ltr">{AXIS_EN[a.id]}</span></a>
+    ))}
+  </div>
+  <hr class="sep">
+  <h2 class="section-title">قسم الـ HR</h2>
+  <p class="section-sub">12 حلقة مع محاورة الـ HR الثابتة</p>
+  <img class="hero" src="images/hr-hero.jpg" alt="رسم توضيحي: محاورة الـ HR والكانديدت على مكتب الإنترفيو">
+  <a class="start" href="axis-14.html">ابدأ أسئلة الـ HR</a>
+  <hr class="sep">
+  <p class="note">الشخصيات مش ناس حقيقية. أسماء الوظايف زي ما بتتكتب في إعلانات الشغل، من غير أسماء شركات ولا تواريخ.</p>
+</main>
+</Base>

@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Episode from '../../components/Episode.astro';
+import { EPS } from '../../lib/data';
+
+export function getStaticPaths() {
+  return EPS.map((e) => ({ params: { n: String(e.n).padStart(2, '0') }, props: { e } }));
+}
+const { e } = Astro.props;
+---
+<Base title={`Interview Moments — الحلقة ${e.n}`} prefix="../">
+  <Episode e={e} />
+</Base>

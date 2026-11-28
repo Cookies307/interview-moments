@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import EpList from '../components/EpList.astro';
+import { EPS, POSITIONS_BY_EP, POS_ORDER } from '../lib/data';
+
+export function getStaticPaths() {
+  return POS_ORDER.map((p, i) => ({ params: { slug: `${i + 1}` }, props: { pos: p } }));
+}
+const { pos } = Astro.props;
+const posIndex = POS_ORDER.indexOf(pos) + 1;
+const eps = EPS.filter((e) => (POSITIONS_BY_EP[String(e.n)] ?? []).includes(pos));
+---
+<Base title={`Interview Moments — ${pos}`} prefix="">
+<main class="card">
+  <p class="crumb"><a href="index.html">الرئيسية</a> &lsaquo; فلترة حسب الوظيفة</p>
+  <h1 class="section-title" dir="ltr" style="text-align:end">{pos}</h1>
+  <p class="fact">{eps.length} حلقة اتسألت في الوظيفة دي</p>
+  <EpList eps={eps} pos={posIndex} />
+  <nav class="nav"><a class="btn" href="index.html">الرئيسية</a></nav>
+</main>
+</Base>
